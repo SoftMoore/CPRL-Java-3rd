@@ -4,7 +4,6 @@ import edu.citadel.assembler.Symbol;
 import edu.citadel.assembler.Token;
 
 import edu.citadel.assembler.ast.Instruction;
-import edu.citadel.assembler.ast.InstructionDEC;
 import edu.citadel.assembler.ast.InstructionINC;
 import edu.citadel.assembler.ast.InstructionOneArg;
 
@@ -14,7 +13,7 @@ import java.util.List;
  * Replaces addition of 1 to a variable with increment and subtraction
  * of 1 from a variable with decrement.  Basically, this class looks for
  * patterns of the form "LDCINT 1, LDLADDR x, LOADW, ADD" and replaces
- * it with "LDLADDR x, LOADW, INC", and similarly for SUB.
+ * it with "LDLADDR x, LOADW, INC".
  */
 public class IncDec2 implements Optimization
   {
@@ -52,14 +51,6 @@ public class IncDec2 implements Optimization
                 var labels   = instruction3.getLabels();
                 var incInst  = new InstructionINC(labels, incToken);
                 instructions.set(instNum + 3, incInst);
-              }
-            else if (symbol3 == Symbol.SUB)
-              {
-                // replace SUB with DEC
-                var decToken = new Token(Symbol.DEC);
-                var labels   = instruction3.getLabels();
-                var decInst  = new InstructionDEC(labels, decToken);
-                instructions.set(instNum + 3, decInst);
               }
             else
                 return;
